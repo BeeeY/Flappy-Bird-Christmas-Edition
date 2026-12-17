@@ -4,10 +4,9 @@
 [ext_resource type="AudioStream" uid="uid://cseee34ap58d1" path="res://assets/418509__mikes-multimedia__single-quack-from-a-duck.wav" id="2_h2yge"]
 [ext_resource type="PackedScene" uid="uid://cttoamkmk81uu" path="res://duck.tscn" id="3_1bvp3"]
 [ext_resource type="PackedScene" uid="uid://c5aqypx8tcnt5" path="res://hud.tscn" id="3_lquwl"]
-[ext_resource type="PackedScene" uid="uid://b686s0k4n8ktp" path="res://pipe.tscn" id="4_lquwl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_glgfw"]
-size = Vector2(20, 600)
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ufewp"]
+size = Vector2(400, 20)
 
 [node name="Main" type="Node2D" unique_id=838253562]
 script = ExtResource("1_0xm2m")
@@ -26,19 +25,28 @@ volume_db = 5.0
 [node name="Duck" parent="." unique_id=528189499 groups=["player"] instance=ExtResource("3_1bvp3")]
 position = Vector2(73, 313)
 
-[node name="Pipe" parent="." unique_id=1834287511 groups=["pipes"] instance=ExtResource("4_lquwl")]
-position = Vector2(387, 320)
-
-[node name="Area2D" type="Area2D" parent="." unique_id=1668991745]
-position = Vector2(-198, 328)
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1982798909]
-shape = SubResource("RectangleShape2D_glgfw")
-
 [node name="Spawn" type="Marker2D" parent="." unique_id=571240904]
 position = Vector2(73, 313)
 
+[node name="PipeTimer" type="Timer" parent="." unique_id=596716243]
+wait_time = 3.0
+autostart = true
+
+[node name="Area2D2" type="Area2D" parent="." unique_id=407713059]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1737025114]
+position = Vector2(142, -11)
+shape = SubResource("RectangleShape2D_ufewp")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D2" unique_id=229770138]
+position = Vector2(143, 658)
+shape = SubResource("RectangleShape2D_ufewp")
+
+[node name="Marker2D" type="Marker2D" parent="." unique_id=1088192451]
+position = Vector2(-15, 58)
+
+[connection signal="game_over" from="." to="hud" method="game_over"]
 [connection signal="start" from="hud" to="." method="_on_hud_start"]
-[connection signal="score" from="Pipe" to="hud" method="_on_pipe_score"]
-[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="PipeTimer" to="." method="_on_pipe_timer_timeout"]
+[connection signal="body_shape_entered" from="Area2D2" to="." method="_on_pipe_game_over"]
+[connection signal="body_shape_entered" from="Area2D2" to="." method="_on_area_2d_2_body_shape_entered"]

@@ -4,18 +4,21 @@
 [ext_resource type="Texture2D" uid="uid://caihouicbfndy" path="res://assets/Pipe.png" id="1_bepn3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ufewp"]
-size = Vector2(20, 150)
+size = Vector2(20, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glgfw"]
+size = Vector2(100, 600)
 
 [node name="Pipe" type="Node2D" unique_id=1834287511]
 script = ExtResource("1_78010")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=243704153]
-position = Vector2(0, -400)
+position = Vector2(0, -432)
 rotation = 3.1415927
 texture = ExtResource("1_bepn3")
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1852526405]
-position = Vector2(0, 400)
+position = Vector2(0, 432)
 texture = ExtResource("1_bepn3")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1066731838]
@@ -23,4 +26,15 @@ texture = ExtResource("1_bepn3")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=508508880]
 shape = SubResource("RectangleShape2D_ufewp")
 
+[node name="Area2D2" type="Area2D" parent="." unique_id=2144882914]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=1330406196]
+position = Vector2(0, -432)
+shape = SubResource("RectangleShape2D_glgfw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D2" unique_id=1912278655]
+position = Vector2(0, 432)
+shape = SubResource("RectangleShape2D_glgfw")
+
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="Area2D2" to="." method="_on_area_2d_2_body_entered"]
