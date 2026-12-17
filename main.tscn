@@ -22,12 +22,11 @@ stream = ExtResource("2_h2yge")
 volume_db = 5.0
 
 [node name="hud" parent="." unique_id=1625851124 instance=ExtResource("3_lquwl")]
-visible = false
 
-[node name="Duck" parent="." unique_id=528189499 instance=ExtResource("3_1bvp3")]
+[node name="Duck" parent="." unique_id=528189499 groups=["player"] instance=ExtResource("3_1bvp3")]
 position = Vector2(73, 313)
 
-[node name="Pipe" parent="." unique_id=1834287511 instance=ExtResource("4_lquwl")]
+[node name="Pipe" parent="." unique_id=1834287511 groups=["pipes"] instance=ExtResource("4_lquwl")]
 position = Vector2(387, 320)
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1668991745]
@@ -41,4 +40,5 @@ shape = SubResource("RectangleShape2D_glgfw")
 position = Vector2(73, 313)
 
 [connection signal="start" from="hud" to="." method="_on_hud_start"]
+[connection signal="score" from="Pipe" to="hud" method="_on_pipe_score"]
 [connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
