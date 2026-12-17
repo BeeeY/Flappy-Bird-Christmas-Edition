@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bwp4763wbqvjc"]
+
+[ext_resource type="Script" uid="uid://rn2ictbmb2np" path="res://main.gd" id="1_0xm2m"]
+[ext_resource type="AudioStream" uid="uid://cseee34ap58d1" path="res://assets/418509__mikes-multimedia__single-quack-from-a-duck.wav" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://cttoamkmk81uu" path="res://duck.tscn" id="3_1bvp3"]
+[ext_resource type="PackedScene" uid="uid://c5aqypx8tcnt5" path="res://hud.tscn" id="3_lquwl"]
+[ext_resource type="PackedScene" uid="uid://b686s0k4n8ktp" path="res://pipe.tscn" id="4_lquwl"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_glgfw"]
+size = Vector2(20, 600)
+
+[node name="Main" type="Node2D" unique_id=838253562]
+script = ExtResource("1_0xm2m")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1615610726]
+offset_right = 450.0
+offset_bottom = 648.0
+color = Color(0.5580882, 0.78445625, 0.7920982, 1)
+
+[node name="Quack" type="AudioStreamPlayer" parent="." unique_id=1587143104]
+stream = ExtResource("2_h2yge")
+volume_db = 5.0
+
+[node name="hud" parent="." unique_id=1625851124 instance=ExtResource("3_lquwl")]
+visible = false
+
+[node name="Duck" parent="." unique_id=528189499 instance=ExtResource("3_1bvp3")]
+position = Vector2(73, 313)
+
+[node name="Pipe" parent="." unique_id=1834287511 instance=ExtResource("4_lquwl")]
+position = Vector2(387, 320)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1668991745]
+position = Vector2(-198, 328)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1982798909]
+shape = SubResource("RectangleShape2D_glgfw")
+
+[node name="Spawn" type="Marker2D" parent="." unique_id=571240904]
+position = Vector2(73, 313)
+
+[connection signal="start" from="hud" to="." method="_on_hud_start"]
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
